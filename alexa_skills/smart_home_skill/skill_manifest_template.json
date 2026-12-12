@@ -1,0 +1,41 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "de-DE": {
+          "name": "Home Assistant Smart Home",
+          "summary": "Native Alexa Smart-Home-Steuerung für Home Assistant.",
+          "description": "Privater Smart Home Skill für Home Assistant ohne Nabu Casa."
+        },
+        "en-US": {
+          "name": "Home Assistant Smart Home",
+          "summary": "Native Alexa Smart Home control for Home Assistant.",
+          "description": "Private Smart Home Skill for Home Assistant without Nabu Casa."
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "Private skill connected to self-hosted Home Assistant."
+    },
+    "apis": {
+      "smartHome": {
+        "endpoint": {
+          "uri": "REPLACE_WITH_AWS_LAMBDA_ARN"
+        },
+        "protocolVersion": "3",
+        "regions": {
+          "EU": {
+            "endpoint": {
+              "uri": "REPLACE_WITH_AWS_LAMBDA_ARN"
+            }
+          }
+        }
+      }
+    },
+    "permissions": [
+      {
+        "name": "alexa::async_event:write"
+      }
+    ],
+    "manifestVersion": "1.0"
+  }
+}

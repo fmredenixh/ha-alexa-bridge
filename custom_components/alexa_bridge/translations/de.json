@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Alexa Bridge einrichten",
+        "description": "Verbindet deinen Alexa Smart Home Skill und Custom Skill direkt mit Home Assistant – ganz ohne Nabu Casa Abo.",
+        "data": {
+          "locale": "Hauptsprache",
+          "exposed_domains": "Freigegebene Domains",
+          "automation_exposure_mode": "Automationen im Smart Home Skill",
+          "enable_assist_fallback": "Home Assistant Assist aktivieren",
+          "initial_pin": "Optionale Sicherheits-PIN (4–8 Ziffern)"
+        },
+        "data_description": {
+          "automation_exposure_mode": "scene = als Szene auslösen, switch = aktivieren/deaktivieren, both = beides bereitstellen",
+          "initial_pin": "Optionale Ziffern-PIN zum Entriegeln von Schlössern, Entschärfen der Alarmanlage oder Ausführen geschützter Automationen."
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "Die PIN muss aus 4 bis 8 Ziffern bestehen."
+    },
+    "abort": {
+      "single_instance_allowed": "HA Alexa Bridge ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Alexa Bridge Einstellungen",
+        "menu_options": {
+          "entities": "Geräte, Automationen & Statistik-Aliase",
+          "security": "PIN-Schutz & Skill-Sicherheit",
+          "assist": "Home Assistant Assist",
+          "proactive": "Proaktive Status-Updates (LWA)"
+        }
+      },
+      "entities": {
+        "title": "Geräte & Statistiken",
+        "data": {
+          "exposed_domains": "Freigegebene Domains",
+          "include_entities": "Immer einschließen (Entitäten)",
+          "exclude_entities": "Immer ausschließen (Entitäten)",
+          "automation_exposure_mode": "Automationen im Smart Home Skill",
+          "statistic_aliases_text": "Statistik-Aliase (eine Zeile pro Alias: name=sensor.entity_id)"
+        }
+      },
+      "security": {
+        "title": "Sicherheit & PIN-Schutz",
+        "data": {
+          "new_pin": "Neue PIN (leer lassen, um bestehende zu behalten)",
+          "clear_pin": "Bestehende PIN entfernen",
+          "pin_max_attempts": "Maximale PIN-Fehlversuche",
+          "pin_lockout_seconds": "Sperrzeit nach Fehlversuchen (Sekunden)",
+          "protected_domains": "Geschützte Domains",
+          "protected_entities": "Geschützte Entitäten",
+          "pin_only_for_sensitive_actions": "PIN nur für sensible Aktionen (z.B. Aufschließen, Unscharf, Öffnen)",
+          "smart_home_sensitive_policy": "Verhalten bei sensiblen Smart-Home-Befehlen",
+          "allowed_skill_ids_text": "Erlaubte Custom-Skill-IDs (optional, eine pro Zeile)"
+        }
+      },
+      "assist": {
+        "title": "Home Assistant Assist",
+        "data": {
+          "enable_assist_fallback": "Home Assistant Assist aktivieren",
+          "assist_agent_id": "Conversation Agent ID (optional, leer = Standard-Assistent)"
+        }
+      },
+      "proactive": {
+        "title": "Proaktive Status-Updates (Alexa Event Gateway)",
+        "data": {
+          "proactive_enabled": "Proaktive Status-Updates aktivieren",
+          "alexa_region": "Alexa-Region",
+          "lwa_client_id": "Alexa Skill Client ID (LWA)",
+          "new_lwa_client_secret": "Alexa Skill Client Secret (leer lassen, um bestehendes zu behalten)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "Die PIN muss aus 4 bis 8 Ziffern bestehen.",
+      "invalid_alias_format": "Jede Zeile muss das Format 'gesprochener_name=sensor.entity_id' haben."
+    }
+  },
+  "services": {
+    "sync_discovery": {
+      "name": "Alexa Discovery synchronisieren",
+      "description": "Sendet ein proaktives AddOrUpdateReport mit allen freigegebenen Geräten an das Alexa Event Gateway."
+    },
+    "clear_lwa_tokens": {
+      "name": "LWA-Tokens löschen",
+      "description": "Entfernt gespeicherte Login-with-Amazon-Tokens, damit beim nächsten AcceptGrant neu autorisiert wird."
+    }
+  }
+}

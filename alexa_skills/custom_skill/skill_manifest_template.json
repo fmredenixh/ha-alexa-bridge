@@ -1,0 +1,40 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "de-DE": {
+          "name": "Home Assistant Zuhause",
+          "summary": "Steuert Home Assistant Geräte, Automationen, Statistiken und Assist.",
+          "description": "Privater Alexa Custom Skill für Home Assistant ohne Nabu Casa Abo.",
+          "examplePhrases": [
+            "Alexa, frag mein zuhause wie hoch war mein Stromverbrauch gestern",
+            "Alexa, frag mein zuhause starte die Automation Gute Nacht",
+            "Alexa, frag mein zuhause welche Lichter sind an"
+          ],
+          "keywords": ["Home Assistant", "Smart Home"]
+        },
+        "en-US": {
+          "name": "Home Assistant Home",
+          "summary": "Control Home Assistant devices, automations, statistics, and Assist.",
+          "description": "Private Alexa Custom Skill for Home Assistant without Nabu Casa.",
+          "examplePhrases": [
+            "Alexa, ask my home what was my energy consumption yesterday",
+            "Alexa, ask my home run automation good night"
+          ],
+          "keywords": ["Home Assistant", "Smart Home"]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "Private skill connected to self-hosted Home Assistant."
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "REPLACE_WITH_AWS_LAMBDA_ARN"
+        },
+        "interfaces": []
+      }
+    },
+    "manifestVersion": "1.0"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "my home",
+      "intents": [
+        {
+          "name": "ControlDeviceIntent",
+          "slots": [
+            { "name": "action", "type": "ACTION_TYPE" },
+            { "name": "device", "type": "DEVICE_NAME" },
+            { "name": "area", "type": "AREA_NAME" },
+            { "name": "value", "type": "AMAZON.NUMBER" },
+            { "name": "unit", "type": "UNIT_TYPE" }
+          ],
+          "samples": [
+            "turn {action} {device}",
+            "turn {device} {action}",
+            "turn {action} {device} in {area}",
+            "set {device} to {value} {unit}",
+            "set {device} in {area} to {value} {unit}",
+            "{action} {device}",
+            "{action} {device} in {area}"
+          ]
+        },
+        {
+          "name": "QueryDeviceStateIntent",
+          "slots": [
+            { "name": "device", "type": "DEVICE_NAME" },
+            { "name": "area", "type": "AREA_NAME" },
+            { "name": "attribute", "type": "ATTRIBUTE_TYPE" }
+          ],
+          "samples": [
+            "what is the status of {device}",
+            "is {device} on or off",
+            "is {device} open or closed",
+            "what is the {attribute} in {area}",
+            "what is the {attribute} of {device}"
+          ]
+        },
+        {
+          "name": "AreaSummaryIntent",
+          "slots": [
+            { "name": "filter", "type": "FILTER_TYPE" },
+            { "name": "area", "type": "AREA_NAME" }
+          ],
+          "samples": [
+            "which {filter} are on",
+            "which {filter} are open",
+            "which {filter} are on in {area}",
+            "give me a summary of {area}"
+          ]
+        },
+        {
+          "name": "TriggerAutomationIntent",
+          "slots": [
+            { "name": "automation", "type": "AUTOMATION_NAME" }
+          ],
+          "samples": [
+            "run automation {automation}",
+            "trigger {automation}",
+            "activate scene {automation}",
+            "run script {automation}"
+          ]
+        },
+        {
+          "name": "ToggleAutomationIntent",
+          "slots": [
+            { "name": "automation", "type": "AUTOMATION_NAME" },
+            { "name": "action", "type": "ACTION_TYPE" }
+          ],
+          "samples": [
+            "{action} automation {automation}"
+          ]
+        },
+        {
+          "name": "QueryAutomationIntent",
+          "slots": [
+            { "name": "automation", "type": "AUTOMATION_NAME" },
+            { "name": "query_type", "type": "AUTOMATION_QUERY_TYPE" }
+          ],
+          "samples": [
+            "when did automation {automation} last run",
+            "is automation {automation} enabled",
+            "which automations ran {query_type}",
+            "which automations are {query_type}"
+          ]
+        },
+        {
+          "name": "QueryStatisticsIntent",
+          "slots": [
+            { "name": "sensor", "type": "DEVICE_NAME" },
+            { "name": "area", "type": "AREA_NAME" },
+            { "name": "metric", "type": "STATISTIC_METRIC" },
+            { "name": "timeframe", "type": "TIMEFRAME_TYPE" },
+            { "name": "date", "type": "AMAZON.DATE" },
+            { "name": "duration", "type": "AMAZON.DURATION" }
+          ],
+          "samples": [
+            "what was my {sensor} {timeframe}",
+            "what was the {metric} of {sensor} {timeframe}",
+            "what was the {metric} of {sensor} in {area} {timeframe}",
+            "how many times was {sensor} triggered {timeframe}",
+            "statistics for {sensor} on {date}",
+            "statistics for {sensor} over {duration}"
+          ]
+        },
+        {
+          "name": "ConfirmPinIntent",
+          "slots": [
+            { "name": "pin", "type": "AMAZON.NUMBER" }
+          ],
+          "samples": [
+            "my pin is {pin}",
+            "pin {pin}",
+            "the code is {pin}",
+            "{pin}"
+          ]
+        },
+        {
+          "name": "AssistQueryIntent",
+          "slots": [
+            { "name": "query", "type": "AMAZON.SearchQuery" }
+          ],
+          "samples": [
+            "assist {query}",
+            "ask assist {query}",
+            "tell assist {query}"
+          ]
+        },
+        { "name": "AMAZON.YesIntent", "samples": [] },
+        { "name": "AMAZON.NoIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        { "name": "AMAZON.NavigateHomeIntent", "samples": [] }
+      ],
+      "types": [
+        {
+          "name": "ACTION_TYPE",
+          "values": [
+            { "name": { "value": "on" } },
+            { "name": { "value": "off" } },
+            { "name": { "value": "enable" } },
+            { "name": { "value": "disable" } },
+            { "name": { "value": "open" } },
+            { "name": { "value": "close" } },
+            { "name": { "value": "stop" } },
+            { "name": { "value": "lock" } },
+            { "name": { "value": "unlock" } },
+            { "name": { "value": "arm" } },
+            { "name": { "value": "disarm" } },
+            { "name": { "value": "brighter" } },
+            { "name": { "value": "dimmer" } },
+            { "name": { "value": "warmer" } },
+            { "name": { "value": "cooler" } }
+          ]
+        },
+        {
+          "name": "DEVICE_NAME",
+          "values": [
+            { "name": { "value": "living room light" } },
+            { "name": { "value": "thermostat" } },
+            { "name": { "value": "front door" } },
+            { "name": { "value": "energy consumption" } },
+            { "name": { "value": "solar production" } },
+            { "name": { "value": "temperature" } },
+            { "name": { "value": "humidity" } }
+          ]
+        },
+        {
+          "name": "AREA_NAME",
+          "values": [
+            { "name": { "value": "living room" } },
+            { "name": { "value": "bedroom" } },
+            { "name": { "value": "kitchen" } },
+            { "name": { "value": "bathroom" } },
+            { "name": { "value": "office" } }
+          ]
+        },
+        {
+          "name": "UNIT_TYPE",
+          "values": [
+            { "name": { "value": "percent" } },
+            { "name": { "value": "degrees" } },
+            { "name": { "value": "degrees celsius" } }
+          ]
+        },
+        {
+          "name": "ATTRIBUTE_TYPE",
+          "values": [
+            { "name": { "value": "temperature" } },
+            { "name": { "value": "humidity" } },
+            { "name": { "value": "brightness" } },
+            { "name": { "value": "power" } },
+            { "name": { "value": "battery" } }
+          ]
+        },
+        {
+          "name": "FILTER_TYPE",
+          "values": [
+            { "name": { "value": "lights" } },
+            { "name": { "value": "windows" } },
+            { "name": { "value": "doors" } },
+            { "name": { "value": "devices" } }
+          ]
+        },
+        {
+          "name": "AUTOMATION_NAME",
+          "values": [
+            { "name": { "value": "good night" } },
+            { "name": { "value": "good morning" } },
+            { "name": { "value": "all off" } },
+            { "name": { "value": "movie night" } }
+          ]
+        },
+        {
+          "name": "AUTOMATION_QUERY_TYPE",
+          "values": [
+            { "name": { "value": "recently" } },
+            { "name": { "value": "disabled" } },
+            { "name": { "value": "all" } }
+          ]
+        },
+        {
+          "name": "STATISTIC_METRIC",
+          "values": [
+            { "name": { "value": "average" } },
+            { "name": { "value": "maximum" } },
+            { "name": { "value": "minimum" } },
+            { "name": { "value": "total" } }
+          ]
+        },
+        {
+          "name": "TIMEFRAME_TYPE",
+          "values": [
+            { "name": { "value": "today" } },
+            { "name": { "value": "yesterday" } },
+            { "name": { "value": "this week" } },
+            { "name": { "value": "last week" } },
+            { "name": { "value": "this month" } },
+            { "name": { "value": "last month" } },
+            { "name": { "value": "last 24 hours" } },
+            { "name": { "value": "last 7 days" } }
+          ]
+        }
+      ]
+    }
+  }
+}

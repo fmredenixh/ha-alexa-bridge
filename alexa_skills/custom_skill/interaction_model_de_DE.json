@@ -1,0 +1,300 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "mein zuhause",
+      "intents": [
+        {
+          "name": "ControlDeviceIntent",
+          "slots": [
+            { "name": "action", "type": "ACTION_TYPE" },
+            { "name": "device", "type": "DEVICE_NAME" },
+            { "name": "area", "type": "AREA_NAME" },
+            { "name": "value", "type": "AMAZON.NUMBER" },
+            { "name": "unit", "type": "UNIT_TYPE" }
+          ],
+          "samples": [
+            "schalte {device} {action}",
+            "schalte {device} im {area} {action}",
+            "mache {device} {action}",
+            "mache das {device} im {area} {action}",
+            "stelle {device} auf {value} {unit}",
+            "stelle {device} im {area} auf {value} {unit}",
+            "fahre {device} {action}",
+            "fahre {device} auf {value} {unit}",
+            "{action} {device}",
+            "{action} {device} im {area}"
+          ]
+        },
+        {
+          "name": "QueryDeviceStateIntent",
+          "slots": [
+            { "name": "device", "type": "DEVICE_NAME" },
+            { "name": "area", "type": "AREA_NAME" },
+            { "name": "attribute", "type": "ATTRIBUTE_TYPE" }
+          ],
+          "samples": [
+            "wie ist der status von {device}",
+            "ist {device} an oder aus",
+            "ist {device} offen oder geschlossen",
+            "wie ist die {attribute} im {area}",
+            "wie hoch ist die {attribute} von {device}",
+            "wie warm ist es im {area}",
+            "wie ist {device} im {area}"
+          ]
+        },
+        {
+          "name": "AreaSummaryIntent",
+          "slots": [
+            { "name": "filter", "type": "FILTER_TYPE" },
+            { "name": "area", "type": "AREA_NAME" }
+          ],
+          "samples": [
+            "welche {filter} sind an",
+            "welche {filter} sind offen",
+            "welche {filter} sind noch an",
+            "welche {filter} sind im {area} an",
+            "welche {filter} sind im {area} offen",
+            "gib mir eine übersicht über {area}",
+            "was läuft im {area}"
+          ]
+        },
+        {
+          "name": "TriggerAutomationIntent",
+          "slots": [
+            { "name": "automation", "type": "AUTOMATION_NAME" }
+          ],
+          "samples": [
+            "starte die automation {automation}",
+            "führe die automation {automation} aus",
+            "löse {automation} aus",
+            "aktiviere die szene {automation}",
+            "starte das skript {automation}"
+          ]
+        },
+        {
+          "name": "ToggleAutomationIntent",
+          "slots": [
+            { "name": "automation", "type": "AUTOMATION_NAME" },
+            { "name": "action", "type": "ACTION_TYPE" }
+          ],
+          "samples": [
+            "schalte die automation {automation} {action}",
+            "{action} die automation {automation}"
+          ]
+        },
+        {
+          "name": "QueryAutomationIntent",
+          "slots": [
+            { "name": "automation", "type": "AUTOMATION_NAME" },
+            { "name": "query_type", "type": "AUTOMATION_QUERY_TYPE" }
+          ],
+          "samples": [
+            "wann lief die automation {automation} zuletzt",
+            "ist die automation {automation} aktiv",
+            "welche automationen liefen {query_type}",
+            "welche automationen sind {query_type}"
+          ]
+        },
+        {
+          "name": "QueryStatisticsIntent",
+          "slots": [
+            { "name": "sensor", "type": "DEVICE_NAME" },
+            { "name": "area", "type": "AREA_NAME" },
+            { "name": "metric", "type": "STATISTIC_METRIC" },
+            { "name": "timeframe", "type": "TIMEFRAME_TYPE" },
+            { "name": "date", "type": "AMAZON.DATE" },
+            { "name": "duration", "type": "AMAZON.DURATION" }
+          ],
+          "samples": [
+            "wie hoch war mein {sensor} {timeframe}",
+            "wie hoch war der {sensor} {timeframe}",
+            "wie hoch war der {sensor} am {date}",
+            "wie hoch war {sensor} in den letzten {duration}",
+            "was war der {metric} von {sensor} {timeframe}",
+            "was war die {metric} von {sensor} im {area} {timeframe}",
+            "wie oft wurde {sensor} {timeframe} ausgelöst",
+            "statistik für {sensor} {timeframe}"
+          ]
+        },
+        {
+          "name": "ConfirmPinIntent",
+          "slots": [
+            { "name": "pin", "type": "AMAZON.NUMBER" }
+          ],
+          "samples": [
+            "meine pin ist {pin}",
+            "pin {pin}",
+            "der code ist {pin}",
+            "code {pin}",
+            "{pin}"
+          ]
+        },
+        {
+          "name": "AssistQueryIntent",
+          "slots": [
+            { "name": "query", "type": "AMAZON.SearchQuery" }
+          ],
+          "samples": [
+            "assist {query}",
+            "frag assist {query}",
+            "frag den assistenten {query}",
+            "sag dem assistenten {query}",
+            "frag die ki {query}"
+          ]
+        },
+        { "name": "AMAZON.YesIntent", "samples": [] },
+        { "name": "AMAZON.NoIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        { "name": "AMAZON.NavigateHomeIntent", "samples": [] }
+      ],
+      "types": [
+        {
+          "name": "ACTION_TYPE",
+          "values": [
+            { "name": { "value": "an" } },
+            { "name": { "value": "ein" } },
+            { "name": { "value": "aus" } },
+            { "name": { "value": "einschalten" } },
+            { "name": { "value": "ausschalten" } },
+            { "name": { "value": "aktivieren" } },
+            { "name": { "value": "deaktivieren" } },
+            { "name": { "value": "öffnen" } },
+            { "name": { "value": "schließen" } },
+            { "name": { "value": "hoch" } },
+            { "name": { "value": "runter" } },
+            { "name": { "value": "stoppen" } },
+            { "name": { "value": "aufschließen" } },
+            { "name": { "value": "abschließen" } },
+            { "name": { "value": "entsperren" } },
+            { "name": { "value": "sperren" } },
+            { "name": { "value": "scharf" } },
+            { "name": { "value": "unscharf" } },
+            { "name": { "value": "heller" } },
+            { "name": { "value": "dunkler" } },
+            { "name": { "value": "wärmer" } },
+            { "name": { "value": "kälter" } }
+          ]
+        },
+        {
+          "name": "DEVICE_NAME",
+          "values": [
+            { "name": { "value": "wohnzimmerlicht" } },
+            { "name": { "value": "deckenlampe" } },
+            { "name": { "value": "steckdose" } },
+            { "name": { "value": "kaffeemaschine" } },
+            { "name": { "value": "heizung" } },
+            { "name": { "value": "rollladen" } },
+            { "name": { "value": "haustür" } },
+            { "name": { "value": "alarmanlage" } },
+            { "name": { "value": "stromverbrauch" } },
+            { "name": { "value": "solarertrag" } },
+            { "name": { "value": "innentemperatur" } },
+            { "name": { "value": "außentemperatur" } },
+            { "name": { "value": "luftfeuchtigkeit" } },
+            { "name": { "value": "wasserverbrauch" } },
+            { "name": { "value": "gasverbrauch" } },
+            { "name": { "value": "staubsauger" } },
+            { "name": { "value": "fernseher" } }
+          ]
+        },
+        {
+          "name": "AREA_NAME",
+          "values": [
+            { "name": { "value": "wohnzimmer" } },
+            { "name": { "value": "schlafzimmer" } },
+            { "name": { "value": "küche" } },
+            { "name": { "value": "bad" } },
+            { "name": { "value": "badezimmer" } },
+            { "name": { "value": "flur" } },
+            { "name": { "value": "büro" } },
+            { "name": { "value": "arbeitszimmer" } },
+            { "name": { "value": "keller" } },
+            { "name": { "value": "garten" } },
+            { "name": { "value": "garage" } }
+          ]
+        },
+        {
+          "name": "UNIT_TYPE",
+          "values": [
+            { "name": { "value": "prozent" } },
+            { "name": { "value": "grad" } },
+            { "name": { "value": "grad celsius" } }
+          ]
+        },
+        {
+          "name": "ATTRIBUTE_TYPE",
+          "values": [
+            { "name": { "value": "temperatur" } },
+            { "name": { "value": "luftfeuchtigkeit" } },
+            { "name": { "value": "helligkeit" } },
+            { "name": { "value": "leistung" } },
+            { "name": { "value": "batterie" } }
+          ]
+        },
+        {
+          "name": "FILTER_TYPE",
+          "values": [
+            { "name": { "value": "lichter" } },
+            { "name": { "value": "lampen" } },
+            { "name": { "value": "fenster" } },
+            { "name": { "value": "türen" } },
+            { "name": { "value": "geräte" } }
+          ]
+        },
+        {
+          "name": "AUTOMATION_NAME",
+          "values": [
+            { "name": { "value": "gute nacht" } },
+            { "name": { "value": "guten morgen" } },
+            { "name": { "value": "alles aus" } },
+            { "name": { "value": "haus verlassen" } },
+            { "name": { "value": "urlaubsmodus" } },
+            { "name": { "value": "kinoabend" } },
+            { "name": { "value": "bewässerung" } }
+          ]
+        },
+        {
+          "name": "AUTOMATION_QUERY_TYPE",
+          "values": [
+            { "name": { "value": "zuletzt" } },
+            { "name": { "value": "deaktiviert" } },
+            { "name": { "value": "aus" } },
+            { "name": { "value": "alle" } }
+          ]
+        },
+        {
+          "name": "STATISTIC_METRIC",
+          "values": [
+            { "name": { "value": "durchschnitt" } },
+            { "name": { "value": "mittelwert" } },
+            { "name": { "value": "maximum" } },
+            { "name": { "value": "höchstwert" } },
+            { "name": { "value": "minimum" } },
+            { "name": { "value": "tiefstwert" } },
+            { "name": { "value": "summe" } },
+            { "name": { "value": "gesamtverbrauch" } }
+          ]
+        },
+        {
+          "name": "TIMEFRAME_TYPE",
+          "values": [
+            { "name": { "value": "heute" } },
+            { "name": { "value": "gestern" } },
+            { "name": { "value": "vorgestern" } },
+            { "name": { "value": "diese woche" } },
+            { "name": { "value": "letzte woche" } },
+            { "name": { "value": "diesen monat" } },
+            { "name": { "value": "letzten monat" } },
+            { "name": { "value": "dieses jahr" } },
+            { "name": { "value": "letzte stunde" } },
+            { "name": { "value": "letzte 24 stunden" } },
+            { "name": { "value": "letzte 7 tage" } }
+          ]
+        }
+      ]
+    }
+  }
+}

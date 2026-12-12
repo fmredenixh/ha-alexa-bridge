@@ -1,0 +1,23 @@
+{
+  "domain": "alexa_bridge",
+  "name": "HA Alexa Bridge",
+  "after_dependencies": [
+    "automation",
+    "conversation",
+    "recorder",
+    "scene",
+    "script"
+  ],
+  "codeowners": [
+    "@your-username"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://forgejo.example.com/your-user/ha-alexa-bridge",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://forgejo.example.com/your-user/ha-alexa-bridge/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,7 @@
+sync_discovery:
+  name: Sync Alexa Discovery
+  description: Send a proactive AddOrUpdateReport with all exposed endpoints to the Alexa Event Gateway.
+
+clear_lwa_tokens:
+  name: Clear LWA Proactive Tokens
+  description: Remove stored Login with Amazon (LWA) tokens so the next AcceptGrant directive re-authorizes proactive updates.
